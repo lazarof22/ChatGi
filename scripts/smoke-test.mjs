@@ -1,11 +1,11 @@
 /**
  * Prueba de humo integral de ChatGi (REST + Socket.IO).
  *
- * Requiere el servidor iniciado (por defecto http://localhost:4000) y MongoDB activo.
+ * Requiere el servidor iniciado (por defecto http://localhost:4080) y MongoDB activo.
  * Crea usuarios temporales con prefijo "smoke_" y los elimina al final.
  *
  * Uso:  node scripts/smoke-test.mjs        (con el servidor en marcha)
- *       CHATGI_URL=http://192.168.1.132:4000 node scripts/smoke-test.mjs
+ *       CHATGI_URL=http://192.168.1.132:4080 node scripts/smoke-test.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +18,7 @@ const ROOT = path.resolve(__dirname, '..');
 const require = createRequire(path.join(ROOT, 'client', 'package.json'));
 const { io } = require('socket.io-client');
 
-const BASE = (process.env.CHATGI_URL || 'http://localhost:4000').replace(/\/$/, '');
+const BASE = (process.env.CHATGI_URL || 'http://localhost:4080').replace(/\/$/, '');
 const ADMIN = { identifier: process.env.ADMIN_USERNAME || 'administrador', password: process.env.ADMIN_PASSWORD || 'ChatGiAdmin2026!' };
 const STAMP = Date.now().toString(36).slice(-5);
 const ANA = { username: `smoke_ana_${STAMP}`, fullName: 'Ana Smoke', email: `smoke.ana.${STAMP}@gmail.com`, phone: '+53 5555 2222', password: 'SmokePass123!' };

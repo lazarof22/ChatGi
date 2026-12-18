@@ -13,7 +13,7 @@ const uploadsDir = path.resolve(SERVER_ROOT, process.env.UPLOADS_DIR || 'uploads
 
 export const config = {
   env: process.env.NODE_ENV || 'development',
-  port: Number(process.env.PORT || 4000),
+  port: Number(process.env.PORT || 4080),
   host: process.env.HOST || '0.0.0.0',
   mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/chatgi',
   jwtSecret: process.env.JWT_SECRET || 'chatgi-dev-secret-cambia-esto',

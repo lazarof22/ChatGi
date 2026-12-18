@@ -1,10 +1,10 @@
 # ChatGi - Abrir (o cerrar) el puerto del servidor en el Firewall de Windows
 # Uso (PowerShell como Administrador):
 #   powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1
-#   powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1 -Port 4000
+#   powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1 -Port 4080
 #   powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1 -Remove
 param(
-  [int]$Port = 4000,
+  [int]$Port = 4080,
   [switch]$Remove
 )
 

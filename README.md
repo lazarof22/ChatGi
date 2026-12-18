@@ -92,7 +92,7 @@ chatgi/
 ├─ scripts/
 │  ├─ start-db.mjs           Inicia MongoDB local con data/db (sin permisos de administrador)
 │  ├─ backup.ps1             Copia de seguridad de MongoDB + archivos subidos
-│  ├─ firewall.ps1           Abre/cierra el puerto TCP 4000 en el Firewall de Windows
+│  ├─ firewall.ps1           Abre/cierra el puerto TCP 4080 en el Firewall de Windows
 │  ├─ db-dump.mjs            Volcado/restauración JSON de MongoDB (alternativa a mongodump)
 │  └─ smoke-test.mjs         Pruebas de integración REST + Socket.IO
 ├─ server/
@@ -127,7 +127,7 @@ chatgi/
 │  │  ├─ services/           api.js (fetch con credenciales), socket.js, uploads.js…
 │  │  ├─ styles/             index.css + auth.css, chat.css, admin.css, responsive.css
 │  │  └─ utils/              formato de fechas, constantes, helpers
-│  └─ vite.config.js         Proxy /api, /uploads y /socket.io → http://localhost:4000
+│  └─ vite.config.js         Proxy /api, /uploads y /socket.io → http://localhost:4080
 └─ data/                     (ignorado por git) db/ local de MongoDB, logs y capturas de prueba
 ```
 
@@ -169,7 +169,7 @@ Edita `server/.env` y define al menos:
 - `JWT_SECRET`: una cadena larga y aleatoria (por ejemplo, genera 48 bytes aleatorios en base64).
 - `ADMIN_PASSWORD`: contraseña inicial del administrador (solo se usa al ejecutar el seed).
 
-El resto de valores por defecto funciona para una instalación local (`PORT=4000`, `MONGO_URI=mongodb://127.0.0.1:27017/chatgi`).
+El resto de valores por defecto funciona para una instalación local (`PORT=4080`, `MONGO_URI=mongodb://127.0.0.1:27017/chatgi`).
 
 ### 3. Iniciar MongoDB
 
@@ -199,17 +199,17 @@ npm run seed:demo     # opcional: carga usuarios, chats, mensajes, archivos, sol
 npm run dev
 ```
 
-- Servidor API + Socket.IO: `http://localhost:4000`
+- Servidor API + Socket.IO: `http://localhost:4080`
 - Cliente Vite: `http://localhost:5173` (proxy de `/api`, `/uploads` y `/socket.io` al servidor)
 
 ### 6. Modo producción (recomendado para la LAN)
 
 ```powershell
 npm run build         # compila el cliente en client/dist
-npm start             # el servidor sirve la API y el cliente en el puerto 4000
+npm start             # el servidor sirve la API y el cliente en el puerto 4080
 ```
 
-Abre `http://localhost:4000`. Desde otro equipo de la LAN: `http://<IP-del-servidor>:4000` (ver sección de firewall).
+Abre `http://localhost:4080`. Desde otro equipo de la LAN: `http://<IP-del-servidor>:4080` (ver sección de firewall).
 
 El servidor imprime al arrancar su dirección local, las IP de LAN detectadas y la base de datos a la que se conectó.
 
@@ -265,25 +265,25 @@ Disponible solo para el rol `admin` en **`/admin`** (el administrador no tiene a
 
 ## Acceso desde la red local (LAN) y Firewall de Windows
 
-1. **Averigua la IP del equipo servidor:** ejecuta `ipconfig` y localiza la dirección IPv4 de la interfaz conectada a la red corporativa (por ejemplo `192.168.1.132`). El servidor escucha en `0.0.0.0:4000` (`HOST=0.0.0.0` en `server/.env`).
+1. **Averigua la IP del equipo servidor:** ejecuta `ipconfig` y localiza la dirección IPv4 de la interfaz conectada a la red corporativa (por ejemplo `192.168.1.132`). El servidor escucha en `0.0.0.0:4080` (`HOST=0.0.0.0` en `server/.env`).
 2. **Abre el puerto en el Firewall de Windows** (PowerShell como **Administrador**):
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1
    ```
 
-   Crea la regla de entrada `ChatGi LAN TCP 4000` para los perfiles **Privado** y **Dominio**. Opciones:
+   Crea la regla de entrada `ChatGi LAN TCP 4080` para los perfiles **Privado** y **Dominio**. Opciones:
 
    ```powershell
    # Otro puerto
-   powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1 -Port 4000
+   powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1 -Port 4080
    # Eliminar la regla
    powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1 -Remove
    ```
 
    > Si la red de Windows está marcada como **"Pública"**, cámbiala a *Privada* (Configuración → Red e Internet) o añade manualmente el perfil Público a la regla. No expongas el puerto a redes públicas.
-3. **Desde los demás equipos** de la LAN abre `http://<IP-del-servidor>:4000`. Deben estar en la misma red/subred y no tener aislamiento de clientes (habitual en redes de invitados).
-4. Si usas HTTPS (recomendado), abre también el puerto si cambias el puerto, o el mismo `4000` con `https://`.
+3. **Desde los demás equipos** de la LAN abre `http://<IP-del-servidor>:4080`. Deben estar en la misma red/subred y no tener aislamiento de clientes (habitual en redes de invitados).
+4. Si usas HTTPS (recomendado), abre también el puerto si cambias el puerto, o el mismo `4080` con `https://`.
 
 > **Consejo:** asigna una IP fija o reserva DHCP al equipo servidor para que la URL no cambie.
 
@@ -315,7 +315,7 @@ SSL_KEY=certs/chatgi-key.pem
 SSL_CERT=certs/chatgi.pem
 ```
 
-Las rutas pueden ser absolutas o relativas a la raíz del proyecto. Reinicia el servidor (`npm start`). Al arrancar mostrará `ChatGi servidor iniciado (https)` y las URL `https://…:4000`.
+Las rutas pueden ser absolutas o relativas a la raíz del proyecto. Reinicia el servidor (`npm start`). Al arrancar mostrará `ChatGi servidor iniciado (https)` y las URL `https://…:4080`.
 
 ### 3. Confiar en la CA en los equipos cliente
 
@@ -330,7 +330,7 @@ En Firefox puede requerir activar la CA también en su almacén propio. Si no pu
 
 ### 4. Notas
 
-- Con HTTPS activo, abre `https://<IP-del-servidor>:4000`. El WebSocket de Socket.IO usa automáticamente `wss://`.
+- Con HTTPS activo, abre `https://<IP-del-servidor>:4080`. El WebSocket de Socket.IO usa automáticamente `wss://`.
 - Si usas un proxy inverso (IIS, Nginx, Caddy) que termina TLS, mantén `HTTPS=false` en ChatGi y configura `CLIENT_ORIGIN` con el origen público exacto (`https://chatgi.empresa.local`). Asegúrate de reenviar los encabezados `Upgrade`/`Connection` para Socket.IO.
 - La cookie de sesión es `httpOnly`, `sameSite=lax` y se marca `Secure` automáticamente cuando `HTTPS=true`. Si activas HTTPS, accede siempre por `https://` (no mezcles `http://` y `https://` en distintas pestañas o marcadores).
 
@@ -415,7 +415,7 @@ ChatGi está pensado para uso interno en una LAN corporativa. Ten en cuenta lo s
 └────────────────────────────────────────────────────────────────────────────────────────────────┘
                                      │
                          ┌───────────▼────────────┐
-                         │  servidor Node (4000)  │
+                         │  servidor Node (4080)  │
                          │  ├─ express.static(client/dist)  ← SPA + PWA
                          │  ├─ /uploads/avatars, /uploads/group-avatars (estáticos)
                          │  ├─ /api/files/*  (subida directa o por chunks, descarga autenticada)
@@ -442,7 +442,7 @@ ChatGi está pensado para uso interno en una LAN corporativa. Ten en cuenta lo s
   - *Descarga:* `GET /api/files/:id` exige sesión y pertenencia a la conversación; sirve el archivo con `Content-Disposition` seguro.
 - **Registro en tiempo real:** sin sesión, el solicitante abre un socket con `auth.waitToken` (token temporal devuelto al registrarse) y se une a `reg:<requestId>`. El administrador recibe `registration:new` en su sala de administradores; al resolver, el servidor emite `registration:accepted` o `registration:denied` a `reg:<requestId>` además de `registration:resolved` a los administradores.
 - **Frontend:** `authStore` (sesión y usuario actual), `chatStore` (conversaciones, mensajes por conversación, no leídos, borradores, presencia y escritura), `useChatSocket` centraliza la suscripción a eventos y la actualización de cachés de TanStack Query.
-- **Producción:** un solo proceso Node sirve API + sockets + estáticos en el puerto 4000. El servidor elimina `requestTimeout`/`timeout` para permitir subidas grandes y sirve `client/dist` con fallback a `index.html` para las rutas de React Router (`/login`, `/register`, `/admin`, `/`).
+- **Producción:** un solo proceso Node sirve API + sockets + estáticos en el puerto 4080. El servidor elimina `requestTimeout`/`timeout` para permitir subidas grandes y sirve `client/dist` con fallback a `index.html` para las rutas de React Router (`/login`, `/register`, `/admin`, `/`).
 
 ---
 
@@ -566,7 +566,7 @@ Archivo `server/.env` (ver `server/.env.example`):
 
 | Variable | Por defecto / ejemplo | Descripción |
 |----------|-----------------------|-------------|
-| `PORT` | `4000` | Puerto HTTP/HTTPS y de Socket.IO. |
+| `PORT` | `4080` | Puerto HTTP/HTTPS y de Socket.IO. |
 | `HOST` | `0.0.0.0` | Interfaz de escucha (`0.0.0.0` para aceptar conexiones de la LAN). |
 | `MONGO_URI` | `mongodb://127.0.0.1:27017/chatgi` | Cadena de conexión de MongoDB. |
 | `JWT_SECRET` | *(obligatorio)* | Clave secreta para firmar los JWT. Usa un valor aleatorio largo y no lo compartas. |
@@ -601,14 +601,14 @@ Desde la raíz del proyecto:
 
 Scripts individuales:
 
-- `powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1` (como administrador) — abre el puerto TCP 4000 en el Firewall de Windows (`-Port`, `-Remove`).
+- `powershell -ExecutionPolicy Bypass -File scripts\firewall.ps1` (como administrador) — abre el puerto TCP 4080 en el Firewall de Windows (`-Port`, `-Remove`).
 - `node scripts\db-dump.mjs dump <carpeta>` / `restore <carpeta>` — volcado/restauración JSON de la base de datos.
 
 ---
 
 ## Pruebas automatizadas
 
-Con el servidor en marcha (`http://localhost:4000`) y MongoDB activo:
+Con el servidor en marcha (`http://localhost:4080`) y MongoDB activo:
 
 ```powershell
 npm test
@@ -633,9 +633,9 @@ Las pruebas usan usuarios temporales con prefijo `smoke_` y se limpian al inicio
 |----------|------------------|
 | PowerShell: *"la ejecución de scripts está deshabilitada… npm.ps1"* | Ejecuta `cmd /c "npm ..."` o `npm.cmd ...`, o habilita scripts con `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. |
 | El servidor no arranca: `ECONNREFUSED 127.0.0.1:27017` | MongoDB no está en marcha. Inicia el servicio o ejecuta `npm run db` en otra terminal. |
-| El servidor no arranca: `EADDRINUSE` en el puerto 4000 | Otro proceso usa el puerto. Ciérralo o cambia `PORT` en `server/.env` (y vuelve a abrir el firewall con `-Port`). |
+| El servidor no arranca: `EADDRINUSE` en el puerto 4080 | Otro proceso usa el puerto. Ciérralo o cambia `PORT` en `server/.env` (y vuelve a abrir el firewall con `-Port`). |
 | `npm run seed` no cambia la contraseña del administrador | Es intencional si ya existe. Usa `npm run seed -- --reset` con `ADMIN_PASSWORD` definido en `server/.env`. |
-| Los demás equipos no cargan `http://<IP>:4000` | Falta la regla de firewall (ejecuta `scripts\firewall.ps1` como administrador), la red está marcada como Pública/Pública con aislamiento, o los equipos no están en la misma subred. Comprueba con `ping` y `Test-NetConnection <IP> -Port 4000`. |
+| Los demás equipos no cargan `http://<IP>:4080` | Falta la regla de firewall (ejecuta `scripts\firewall.ps1` como administrador), la red está marcada como Pública/Pública con aislamiento, o los equipos no están en la misma subred. Comprueba con `ping` y `Test-NetConnection <IP> -Port 4080`. |
 | Las notificaciones o el micrófono no funcionan desde otra PC | Estás en `http://<IP>` (contexto no seguro). Configura HTTPS con mkcert e instala la CA en los clientes. Revisa también que el navegador tenga permiso de micrófono/notificaciones para el sitio. |
 | No se puede grabar voz | El navegador requiere micrófono disponible y contexto seguro (HTTPS o localhost). Concede el permiso cuando lo pida. |
 | La app no aparece para instalar como PWA | Debe servirse por HTTPS (o localhost) y el navegador debe ser Chrome/Edge actualizado. |

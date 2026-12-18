@@ -873,7 +873,7 @@ async function main() {
     console.log(`   · ${label.padEnd(42)} ${r.messages} mensajes, ${r.attachments} archivos${r.unreadForDonald ? `, ${r.unreadForDonald} sin leer` : ''}${(spec.archivedBy || []).includes('donald') ? ' (archivado)' : ''}`);
   }
   console.log(`\n Administrador: ${admin.username} (sin cambios en su contraseña)`);
-  console.log(' Inicia sesión en http://localhost:4000 (producción) o http://localhost:5173 (desarrollo).\n');
+  console.log(' Inicia sesión en http://localhost:4080 (producción) o http://localhost:5173 (desarrollo).\n');
 }
 
 main()
