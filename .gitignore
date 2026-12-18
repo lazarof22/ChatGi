@@ -1,7 +1,6 @@
 node_modules/
 client/dist/
 server/.env
-server/.env.example
 data/
 server/uploads/files/*
 server/uploads/chunks/*
