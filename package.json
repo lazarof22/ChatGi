@@ -1,0 +1,21 @@
+{
+  "name": "chatgi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatGi - Chat corporativo para redes LAN (Express + Socket.IO + MongoDB + React/MUI)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "db": "node scripts/start-db.mjs",
+    "dev": "concurrently -k -n SERVER,CLIENT -c cyan,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "seed": "npm run seed --prefix server",
+    "seed:demo": "npm run seed:demo --prefix server",
+    "backup": "powershell -ExecutionPolicy Bypass -File scripts/backup.ps1",
+    "restore": "node scripts/db-dump.mjs restore",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

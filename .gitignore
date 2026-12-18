@@ -1,0 +1,17 @@
+node_modules/
+client/dist/
+server/.env
+server/.env.example
+data/
+server/uploads/files/*
+server/uploads/chunks/*
+server/uploads/tmp/*
+server/uploads/avatars/*
+server/uploads/group-avatars/*
+!server/uploads/files/.gitkeep
+!server/uploads/chunks/.gitkeep
+!server/uploads/tmp/.gitkeep
+!server/uploads/avatars/.gitkeep
+!server/uploads/group-avatars/.gitkeep
+*.log
+backups/

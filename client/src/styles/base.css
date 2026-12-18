@@ -1,0 +1,82 @@
+/* ============================================================
+   ChatGi · Base global
+   Paleta: verde azulado corporativo, menta suave y blanco.
+   ============================================================ */
+:root {
+  --teal: #1f8a8a;
+  --teal-dark: #176b6b;
+  --teal-deep: #0f4f55;
+  --teal-light: #3bb3ab;
+  --mint: #dcf7ea;
+  --ink: #12343b;
+  --ink-soft: #5c7b84;
+  --line: #dbe8e8;
+  --orange: #f08a45;
+  --danger: #d9534f;
+  --font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: #eaf5f2;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+button, input, textarea { font-family: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: #c6dbd9; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #a9c8c5; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.lp-list, .msg-scroll, .info-body, .admin-sidebar, .member-picker, .search-results,
+.upload-queue, .admin-content, .login-chart { scrollbar-width: thin; scrollbar-color: #c6dbd9 transparent; }
+
+/* ============================================================
+   Splash
+   ============================================================ */
+.splash {
+  height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(circle at 30% 20%, #0f4a55, #062a33 60%, #031a21);
+  color: #cdeeea;
+}
+.splash-logo { animation: splashPulse 1.6s ease-in-out infinite; }
+.splash-text { font-size: 13.5px; letter-spacing: 0.04em; font-weight: 600; color: #9fd3cf; }
+@keyframes splashPulse { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+
+/* ============================================================
+   Animaciones compartidas
+   ============================================================ */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pendingBar { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   Avisos (notistack)
+   ============================================================ */
+.notistack-SnackbarContainer { z-index: 2200 !important; }
+.notistack-MuiContent-root {
+  font-family: var(--font) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 34px rgba(8, 48, 56, 0.22) !important;
+  font-size: 13.6px !important;
+  font-weight: 600 !important;
+}
+.notistack-MuiContent-default { background: #12434c !important; color: #fff !important; }
+.notistack-MuiContent-success { background: linear-gradient(135deg, #1f9c7c, #167a68) !important; }
+.notistack-MuiContent-error { background: linear-gradient(135deg, #dc615d, #bd423f) !important; }
+.notistack-MuiContent-warning { background: linear-gradient(135deg, #e59a3a, #c97a20) !important; color: #fff !important; }
+.notistack-MuiContent-info { background: linear-gradient(135deg, #2b7f9e, #1e5f85) !important; }
+
+/* Impresión básica */
+@media print {
+  .nav-rail, .left-panel-wrap, .info-panel, .composer-wrap { display: none !important; }
+}
