@@ -17,6 +17,7 @@ import HistoryRounded from '@mui/icons-material/HistoryRounded';
 import UserAvatar from '../common/UserAvatar.jsx';
 import { api } from '../../services/api.js';
 import { describeUserAgent, formatDateTime, formatTime24, toDateInput } from '../../utils/format.js';
+import DateField from '../common/DateField.jsx';
 
 const REASON_LABELS = {
   ok: 'Acceso correcto',
@@ -146,8 +147,23 @@ export default function LoginsSection() {
             <MenuItem value="true">Exitosos</MenuItem>
             <MenuItem value="false">Fallidos</MenuItem>
           </TextField>
-          <TextField size="small" type="date" label="Desde" value={filters.from} onChange={(e) => setFilters((f) => ({ ...f, from: e.target.value }))} slotProps={{ inputLabel: { shrink: true } }} />
-          <TextField size="small" type="date" label="Hasta" value={filters.to} onChange={(e) => setFilters((f) => ({ ...f, to: e.target.value }))} slotProps={{ inputLabel: { shrink: true } }} />
+          <DateField
+            label="Desde"
+            value={filters.from}
+            onChange={(from) => setFilters((f) => ({ ...f, from }))}
+            maxDate={filters.to ? new Date(`${filters.to}T00:00:00`) : undefined}
+            size="small"
+            fullWidth
+          />
+          <DateField
+            label="Hasta"
+            value={filters.to}
+            onChange={(to) => setFilters((f) => ({ ...f, to }))}
+            minDate={filters.from ? new Date(`${filters.from}T00:00:00`) : undefined}
+            maxDate={new Date()}
+            size="small"
+            fullWidth
+          />
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Button variant="contained" onClick={applyFilters}>Filtrar</Button>
             <Button variant="text" color="inherit" onClick={clearFilters} sx={{ color: '#5d7d84' }}>Limpiar</Button>

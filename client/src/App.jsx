@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ThemeProvider, CssBaseline, Box, Typography, CircularProgress, Button } from '@mui/material';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { esES } from '@mui/x-date-pickers/locales';
+import { es } from 'date-fns/locale';
 import { SnackbarProvider, useSnackbar } from 'notistack';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { theme } from './theme/index.js';
@@ -132,18 +136,24 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <SnackbarProvider
-          maxSnack={3}
-          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-          autoHideDuration={3800}
-          Components={{ default: undefined }}
-          dense
+        <LocalizationProvider
+          dateAdapter={AdapterDateFns}
+          adapterLocale={es}
+          localeText={esES.components.MuiLocalizationProvider.defaultProps.localeText}
         >
-          <BrowserRouter>
-            <AppRoutes />
-          </BrowserRouter>
-        </SnackbarProvider>
+          <CssBaseline />
+          <SnackbarProvider
+            maxSnack={3}
+            anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+            autoHideDuration={3800}
+            Components={{ default: undefined }}
+            dense
+          >
+            <BrowserRouter>
+              <AppRoutes />
+            </BrowserRouter>
+          </SnackbarProvider>
+        </LocalizationProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );

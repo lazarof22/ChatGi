@@ -12,6 +12,7 @@ import VolumeUpRounded from '@mui/icons-material/VolumeUpRounded';
 import VolumeOffRounded from '@mui/icons-material/VolumeOffRounded';
 import BadgeRounded from '@mui/icons-material/BadgeRounded';
 import UserAvatar from '../common/UserAvatar.jsx';
+import DateField from '../common/DateField.jsx';
 import { GENDER_OPTIONS } from '../../utils/constants.js';
 import { useAuthStore } from '../../store/authStore.js';
 import { api } from '../../services/api.js';
@@ -120,7 +121,14 @@ function ProfileTab({ onClose }) {
           <TextField label="Nombre completo" value={form.fullName} onChange={set('fullName')} size="small" fullWidth />
           <TextField label="Correo electrónico" value={form.email} onChange={set('email')} size="small" fullWidth helperText="Solo @gmail.com o @correo.co.cu" />
           <TextField label="Teléfono" value={form.phone} onChange={set('phone')} size="small" fullWidth />
-          <TextField label="Fecha de nacimiento" type="date" value={form.birthDate} onChange={set('birthDate')} size="small" fullWidth slotProps={{ inputLabel: { shrink: true } }} />
+          <DateField
+            label="Fecha de nacimiento"
+            value={form.birthDate}
+            onChange={(birthDate) => setForm((f) => ({ ...f, birthDate }))}
+            maxDate={new Date()}
+            size="small"
+            fullWidth
+          />
           <TextField label="Género" select value={form.gender} onChange={set('gender')} size="small" fullWidth>
             {GENDER_OPTIONS.map((g) => <MenuItem key={g.value} value={g.value}>{g.label}</MenuItem>)}
           </TextField>

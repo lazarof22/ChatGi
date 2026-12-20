@@ -16,6 +16,7 @@ import VisibilityOffRounded from '@mui/icons-material/VisibilityOffRounded';
 import RefreshRounded from '@mui/icons-material/RefreshRounded';
 import UserAvatar from '../common/UserAvatar.jsx';
 import ConfirmDialog from '../common/ConfirmDialog.jsx';
+import DateField from '../common/DateField.jsx';
 import { GENDER_OPTIONS } from '../../utils/constants.js';
 import { api } from '../../services/api.js';
 import { formatDateShort, formatDateTime, formatLastSeen, toDateInput } from '../../utils/format.js';
@@ -343,7 +344,14 @@ export default function UsersSection({ presenceEvent, onChanged, onPendingCount 
             <TextField label="Nombre de usuario" value={form.username} onChange={setField('username')} size="small" fullWidth helperText="3-20 caracteres, sin espacios" />
             <TextField label="Correo electrónico" value={form.email} onChange={setField('email')} size="small" fullWidth helperText="@gmail.com o @correo.co.cu" />
             <TextField label="Teléfono" value={form.phone} onChange={setField('phone')} size="small" fullWidth />
-            <TextField label="Fecha de nacimiento" type="date" value={form.birthDate} onChange={setField('birthDate')} size="small" fullWidth slotProps={{ inputLabel: { shrink: true } }} />
+            <DateField
+              label="Fecha de nacimiento"
+              value={form.birthDate}
+              onChange={(birthDate) => setForm((f) => ({ ...f, birthDate }))}
+              maxDate={new Date()}
+              size="small"
+              fullWidth
+            />
             <TextField label="Género" select value={form.gender} onChange={setField('gender')} size="small" fullWidth>
               {GENDER_OPTIONS.map((g) => <MenuItem key={g.value} value={g.value}>{g.label}</MenuItem>)}
             </TextField>
