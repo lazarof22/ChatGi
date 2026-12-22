@@ -10,6 +10,7 @@ export const PROJECT_ROOT = path.resolve(SERVER_ROOT, '..');
 dotenv.config({ path: path.join(SERVER_ROOT, '.env') });
 
 const uploadsDir = path.resolve(SERVER_ROOT, process.env.UPLOADS_DIR || 'uploads');
+const useHttps = String(process.env.HTTPS || '').toLowerCase() === 'true';
 
 export const config = {
   env: process.env.NODE_ENV || 'development',
@@ -24,7 +25,8 @@ export const config = {
   clientOrigin: process.env.CLIENT_ORIGIN || '',
   appTimezone: process.env.APP_TIMEZONE || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
   chunkSize: Number(process.env.CHUNK_SIZE || 5 * 1024 * 1024),
-  useHttps: String(process.env.HTTPS || '').toLowerCase() === 'true',
+  useHttps,
+  cookieSecure: String(process.env.COOKIE_SECURE || '').toLowerCase() === 'true' || useHttps,
   sslKey: process.env.SSL_KEY || '',
   sslCert: process.env.SSL_CERT || '',
   uploadsDir,

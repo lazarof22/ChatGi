@@ -331,8 +331,8 @@ En Firefox puede requerir activar la CA también en su almacén propio. Si no pu
 ### 4. Notas
 
 - Con HTTPS activo, abre `https://<IP-del-servidor>:4080`. El WebSocket de Socket.IO usa automáticamente `wss://`.
-- Si usas un proxy inverso (IIS, Nginx, Caddy) que termina TLS, mantén `HTTPS=false` en ChatGi y configura `CLIENT_ORIGIN` con el origen público exacto (`https://chatgi.empresa.local`). Asegúrate de reenviar los encabezados `Upgrade`/`Connection` para Socket.IO.
-- La cookie de sesión es `httpOnly`, `sameSite=lax` y se marca `Secure` automáticamente cuando `HTTPS=true`. Si activas HTTPS, accede siempre por `https://` (no mezcles `http://` y `https://` en distintas pestañas o marcadores).
+- Si usas un proxy inverso (IIS, Nginx, Caddy) que termina TLS, mantén `HTTPS=false` en ChatGi, activa `COOKIE_SECURE=true` y configura `CLIENT_ORIGIN` con el origen público exacto (`https://chatgi.empresa.local`). Asegúrate de reenviar los encabezados `Upgrade`/`Connection` para Socket.IO.
+- La cookie de sesión es `httpOnly`, `sameSite=lax` y se marca `Secure` cuando `HTTPS=true` o `COOKIE_SECURE=true`. Si activas HTTPS, accede siempre por `https://` (no mezcles `http://` y `https://` en distintas pestañas o marcadores).
 
 ---
 
@@ -575,6 +575,7 @@ Archivo `server/.env` (ver `server/.env.example`):
 | `ADMIN_PASSWORD` | *(definir antes del seed)* | Contraseña inicial del administrador (`npm run seed`); con `npm run seed -- --reset` la restablece. |
 | `RESET_ADMIN_PASSWORD` | `false` | Si es `true`, `npm run seed` restablece la contraseña del administrador existente. |
 | `HTTPS` | `false` | Activa HTTPS (`true`) usando `SSL_KEY` y `SSL_CERT`. |
+| `COOKIE_SECURE` | `false` | Marca la cookie de sesión como `Secure`. Actívala con `true` cuando HTTPS termine en Nginx/IIS/Caddy (con `HTTPS=false`). |
 | `SSL_KEY`, `SSL_CERT` | *(vacío)* | Rutas al archivo de clave privada PEM y al certificado (absolutas o relativas a la raíz del proyecto). |
 | `CLIENT_ORIGIN` | `http://localhost:5173` | Orígenes permitidos para CORS/Socket.IO en desarrollo (lista separada por comas). En producción con el cliente servido por Express no es necesario ampliarlo. |
 | `APP_TIMEZONE` | `America/Havana` | Zona horaria usada para formatear fechas en la interfaz. |

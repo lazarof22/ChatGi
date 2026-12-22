@@ -30,7 +30,7 @@ function baseCookieOptions() {
   return {
     httpOnly: true,
     sameSite: 'lax',
-    secure: config.useHttps,
+    secure: config.cookieSecure,
     path: '/',
   };
 }
