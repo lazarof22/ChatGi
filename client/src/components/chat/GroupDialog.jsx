@@ -59,6 +59,7 @@ export default function GroupDialog({ open, mode = 'create', conversation = null
     const q = normalizeSearch(query.trim());
     return users
       .filter((u) => u._id !== me?._id)
+      .filter((u) => u.accountStatus === 'approved' && u.enabled)
       .filter((u) => (isEdit ? !existingIds.has(u._id) : true))
       .filter((u) => !q || normalizeSearch(`${u.fullName} ${u.username} ${u.department || ''} ${u.position || ''}`).includes(q));
   }, [users, query, me?._id, isEdit, existingIds]);

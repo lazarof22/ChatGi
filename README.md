@@ -39,6 +39,7 @@
 - **Estados de mensaje:** enviado ✓, entregado ✓✓ y leído ✓✓ (ticks), indicador *"está escribiendo…"* y presencia en línea / última conexión.
 - **Acciones sobre mensajes:** responder (cita), reenviar, editar, eliminar para mí / para todos, seleccionar varios, copiar texto, reaccionar con emojis rápidos o desde el selector completo, y buscar dentro de la conversación.
 - **Bandeja de conversaciones:** pestañas **Todos / Nuevos / Archivados**, búsqueda por nombre, contadores de no leídos, archivar, silenciar, bloquear chat directo y limpiar el historial propio, y creación de chats directos desde **Contactos**.
+- **Contactos:** el diálogo de contactos muestra **todos los usuarios registrados en la base de datos** (aprobados, pendientes, deshabilitados o rechazados, estén en línea o no) con su estado visible; solo los usuarios aprobados y habilitados ofrecen el botón **Chatear**. Un usuario recién registrado o que inicia sesión por primera vez ve a todos sus compañeros existentes. La creación de equipos solo permite añadir usuarios activos.
 - **Equipos (grupos):** crear y editar equipo (nombre, descripción, foto), añadir y quitar miembros, nombrar administradores del equipo, salir del equipo, y avatares con color o icono.
 - **Contenido enriquecido:** emojis (selector `emoji-picker-react`), **notas de voz** grabadas con `MediaRecorder` (se muestran con reproductor y forma de onda), **galería de imágenes** con visor (lightbox) y **tarjetas de archivos** descargables.
 
@@ -51,14 +52,14 @@
 ### Cuenta y perfil
 - Registro con validación en tiempo real (usuario de 3–20 caracteres sin espacios, correo `@gmail.com` o `@correo.co.cu`, confirmación de contraseña en vivo) y **diálogo bloqueante** mientras el administrador decide.
 - Inicio de sesión con **usuario o correo**, contraseña cifrada con **bcrypt**, sesión en **cookie httpOnly** con JWT y cierre de sesión inmediato en todos los dispositivos cuando el administrador deshabilita la cuenta (`tokenVersion`).
-- **Perfil y ajustes:** editar nombre completo, teléfono, cargo, departamento y biografía, cambiar contraseña, subir foto de avatar y preferencias de notificaciones de escritorio y sonido.
+- **Perfil y ajustes:** editar nombre completo, teléfono, cargo, departamento y biografía (con selector de fecha de nacimiento **MUI X DatePicker** en español), cambiar contraseña, subir foto de avatar y preferencias de notificaciones de escritorio y sonido.
 
 ### Administración (`/admin`)
 - Acceso exclusivo del rol administrador (nunca tiene acceso al chat).
 - **Solicitudes:** aceptar o denegar en tiempo real con notificación instantánea al solicitante; historial de solicitudes resueltas.
 - **Usuarios:** búsqueda, filtros por estado, editar datos, restablecer contraseña, ver/ajustar rol de cuenta, **deshabilitar** (expulsa la sesión activa al instante e impide volver a entrar) y **habilitar** (solo disponible para usuarios aprobados y deshabilitados), eliminar cuenta.
-- **Historial de accesos:** registros de inicio de sesión (exitosos y fallidos) con fecha/hora, IP, navegador y sistema operativo; filtros y estadísticas.
-- **Archivos enviados:** listado de todos los archivos del sistema, tamaño, quién lo envió, filtros y eliminación con moderación.
+- **Historial de accesos:** registros de inicio de sesión (exitosos y fallidos) con fecha/hora, IP, navegador y sistema operativo; filtros (con **calendarios MUI X DatePicker** en español para «Desde» y «Hasta») y estadísticas.
+- **Archivos enviados:** listado de todos los archivos del sistema, tamaño, quién lo envió, filtros por texto, categoría y rango de fechas con calendarios MUI X, y eliminación con moderación.
 - Cambio de contraseña del propio administrador.
 
 ### Experiencia
@@ -75,7 +76,7 @@
 | Servidor | Node.js (≥ 20, probado en 26), **Express 5**, **Socket.IO 4**, **Mongoose 9** / MongoDB 8 |
 | Autenticación | JWT en cookie `httpOnly` (`jsonwebtoken`), `bcryptjs`, `tokenVersion` para invalidación inmediata |
 | Subidas | `busboy` (streaming), subida por chunks propia, `file-type` para validar contenido real |
-| Cliente | **React 19**, **Vite 8**, **MUI 9** + `@mui/icons-material`, **Zustand**, **TanStack Query**, `react-hook-form` + `zod`, `react-router-dom`, `notistack`, `date-fns`, `emoji-picker-react`, `socket.io-client` |
+| Cliente | **React 19**, **Vite 8**, **MUI 9** + `@mui/icons-material`, **Zustand**, **TanStack Query**, `react-hook-form` + `zod`, `react-router-dom`, `notistack`, `@mui/x-date-pickers`, `date-fns`, `emoji-picker-react`, `socket.io-client` |
 | PWA | Service Worker propio + Web App Manifest + Web Notifications + `MediaRecorder` |
 | Tipografía | `@fontsource-variable/plus-jakarta-sans` (local, sin CDN) |
 
@@ -473,7 +474,7 @@ Todas las rutas van bajo `/api`. Las respuestas son JSON; los errores usan `{ "m
 | PUT | `/api/users/me` | Actualiza perfil (nombre completo, teléfono, cargo, departamento, biografía, preferencias de notificaciones). |
 | POST | `/api/users/me/avatar` | Sube la foto de avatar (multipart). |
 | PUT | `/api/users/me/password` | Cambia la contraseña propia (actual + nueva). |
-| GET | `/api/users?q=` | Busca compañeros aprobados y habilitados (para contactos y grupos). |
+| GET | `/api/users?q=` | Lista todos los usuarios registrados (rol `user`, cualquier estado de cuenta y conexión) para el diálogo de contactos; `q` filtra por usuario, nombre, departamento o cargo. La creación de equipos filtra en el cliente solo a los aprobados y habilitados. |
 
 ### Conversaciones (`/api/conversations`)
 

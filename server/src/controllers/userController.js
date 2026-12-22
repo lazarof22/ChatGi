@@ -101,15 +101,19 @@ export const changePassword = asyncHandler(async (req, res) => {
 
 export const searchUsers = asyncHandler(async (req, res) => {
   const q = String(req.query.q || '').trim();
-  const filter = { role: 'user', accountStatus: 'approved', enabled: true, _id: { $ne: req.userId } };
+  // Contactos: todos los usuarios registrados (aprobados, pendientes, deshabilitados o rechazados),
+  // estén o no en línea. Así cada persona ve a todos sus compañeros existentes en la base de datos.
+  // La cuenta de administrador no se incluye porque no participa en el chat.
+  const filter = { role: 'user', _id: { $ne: req.userId } };
   if (q) {
     const rx = new RegExp(escapeRegex(q), 'i');
     filter.$or = [{ username: rx }, { fullName: rx }, { department: rx }, { position: rx }];
   }
-  const users = await User.find(filter).sort({ status: -1, fullName: 1 }).limit(150);
-  users.sort((a, b) => {
-    if (a.status !== b.status) return a.status === 'online' ? -1 : 1;
-    return a.fullName.localeCompare(b.fullName, 'es');
-  });
+  const users = await User.find(filter).limit(500);
+  const rank = (u) => {
+    if (u.accountStatus === 'approved' && u.enabled) return u.status === 'online' ? 0 : 1;
+    return u.accountStatus === 'pending' ? 2 : 3;
+  };
+  users.sort((a, b) => rank(a) - rank(b) || a.fullName.localeCompare(b.fullName, 'es'));
   res.json({ users: users.map(serializeUser) });
 });

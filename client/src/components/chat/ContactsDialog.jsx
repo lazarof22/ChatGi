@@ -43,6 +43,14 @@ export default function ContactsDialog({ open, mode = 'contacts', onClose, onCre
     return users.filter((u) => !q || normalizeSearch(`${u.fullName} ${u.username} ${u.department || ''} ${u.position || ''}`).includes(q));
   }, [users, query]);
 
+  const isActive = (u) => u.accountStatus === 'approved' && u.enabled;
+  const accountLabel = (u) => {
+    if (u.accountStatus === 'pending') return 'Pendiente de aprobación';
+    if (u.accountStatus === 'rejected') return 'Solicitud rechazada';
+    if (u.accountStatus === 'approved' && !u.enabled) return 'Cuenta deshabilitada';
+    return u.status === 'online' ? 'En línea' : u.lastSeen ? formatLastSeen(u.lastSeen, 'offline') : 'Sin conexión';
+  };
+
   const groups = useMemo(() => {
     const q = normalizeSearch(query.trim());
     return conversations
@@ -93,6 +101,12 @@ export default function ContactsDialog({ open, mode = 'contacts', onClose, onCre
           />
         </Box>
 
+        {!isTeams && !loading && (
+          <Typography sx={{ fontSize: 12.4, color: '#7b969c', mb: 1 }}>
+            {filteredUsers.length} de {users.length} usuario(s) registrado(s) · se muestran también los que están desconectados o pendientes
+          </Typography>
+        )}
+
         {isTeams ? (
           <Box sx={{ maxHeight: 440, overflowY: 'auto', pr: 0.5 }}>
             {groups.length === 0 ? (
@@ -123,7 +137,7 @@ export default function ContactsDialog({ open, mode = 'contacts', onClose, onCre
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 5 }}><CircularProgress size={26} sx={{ color: '#2f8f8a' }} /></Box>
         ) : filteredUsers.length === 0 ? (
           <Typography sx={{ textAlign: 'center', color: '#7c969c', py: 4, fontSize: 14 }}>
-            {query ? 'No se encontraron contactos con esa búsqueda.' : 'No hay otros usuarios aprobados disponibles.'}
+            {query ? 'No se encontraron contactos con esa búsqueda.' : 'No hay otros usuarios registrados todavía.'}
           </Typography>
         ) : (
           <Box sx={{ maxHeight: 440, overflowY: 'auto', pr: 0.5 }}>
@@ -133,7 +147,7 @@ export default function ContactsDialog({ open, mode = 'contacts', onClose, onCre
                 <Box sx={{ minWidth: 0, flex: 1, textAlign: 'left' }}>
                   <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#163b43' }} noWrap>{u.fullName}</Typography>
                   <Typography sx={{ fontSize: 12.4, color: '#7b969c' }} noWrap>
-                    @{u.username}{u.status === 'online' ? ' · En línea' : u.lastSeen ? ` · ${formatLastSeen(u.lastSeen, 'offline')}` : ''}
+                    @{u.username} · {accountLabel(u)}
                   </Typography>
                   {(u.position || u.department) && (
                     <Typography sx={{ fontSize: 12.2, color: '#5e858b' }} noWrap>
@@ -141,16 +155,29 @@ export default function ContactsDialog({ open, mode = 'contacts', onClose, onCre
                     </Typography>
                   )}
                 </Box>
-                <Button
-                  size="small"
-                  variant="outlined"
-                  startIcon={startingId === u._id ? <CircularProgress size={14} /> : <ChatBubbleOutlineRounded />}
-                  disabled={startingId === u._id}
-                  onClick={() => startChat(u)}
-                  sx={{ borderColor: '#cfe3e2', color: '#1d6a70', flexShrink: 0, minHeight: 34, px: 1.4 }}
-                >
-                  Chatear
-                </Button>
+                {isActive(u) ? (
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    startIcon={startingId === u._id ? <CircularProgress size={14} /> : <ChatBubbleOutlineRounded />}
+                    disabled={startingId === u._id}
+                    onClick={() => startChat(u)}
+                    sx={{ borderColor: '#cfe3e2', color: '#1d6a70', flexShrink: 0, minHeight: 34, px: 1.4 }}
+                  >
+                    Chatear
+                  </Button>
+                ) : (
+                  <Chip
+                    size="small"
+                    label={u.accountStatus === 'pending' ? 'Pendiente' : u.accountStatus === 'rejected' ? 'Rechazado' : 'Deshabilitado'}
+                    sx={{
+                      flexShrink: 0,
+                      fontWeight: 700,
+                      bgcolor: u.accountStatus === 'pending' ? '#fdf1e3' : '#f1f1f3',
+                      color: u.accountStatus === 'pending' ? '#b56a1c' : '#6c7178',
+                    }}
+                  />
+                )}
               </Box>
             ))}
           </Box>
